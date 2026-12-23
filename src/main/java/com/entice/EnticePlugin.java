@@ -1,6 +1,5 @@
 package com.entice;
 
-import java.io.File;
 import javax.inject.Inject;
 import net.runelite.api.Actor;
 import net.runelite.api.Client;
@@ -10,15 +9,16 @@ import net.runelite.api.events.AreaSoundEffectPlayed;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.SoundEffectPlayed;
-import net.runelite.client.RuneLite;
 import net.runelite.client.audio.AudioPlayer;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.util.Filepath;
 
 @PluginDescriptor(
     name = "Tu Tu Ru!",
-    description = "Replaces successful Soulflame horn sounds with your local tuturu.wav. Place it in the RuneLite folder. No audio included.",
+    internalName = "tu-tu-ru",
+    description = "Replaces successful Soulflame horn sounds with your local tuturu.wav. Place it in plugin-data/tu-tu-ru. No audio included.",
     tags = {"horn", "soulflame", "entice", "sound", "tuturu"}
 )
 public class EnticePlugin extends Plugin
@@ -26,6 +26,16 @@ public class EnticePlugin extends Plugin
     @Inject private Client client;
     @Inject private AudioPlayer audio;
     private final EnticeSwap swap = new EnticeSwap();
+
+    private Filepath clip;
+
+    @Override
+    protected void startUp() throws Exception
+    {
+        Filepath folder = getPluginDirectory();
+        folder.createDirectories();
+        clip = folder.joinSegment("tuturu.wav");
+    }
 
     @Subscribe
     public void onChatMessage(ChatMessage event)
@@ -44,10 +54,9 @@ public class EnticePlugin extends Plugin
         {
             return false;
         }
-        File clip = new File(RuneLite.RUNELITE_DIR, "tuturu.wav");
         try
         {
-            if (!clip.isFile() || clip.length() > 1024 * 1024)
+            if (clip == null || !clip.isFile() || clip.size() > 1024 * 1024)
             {
                 return false;
             }
@@ -99,6 +108,7 @@ public class EnticePlugin extends Plugin
     @Override
     protected void shutDown()
     {
+        clip = null;
         swap.reset();
     }
 }

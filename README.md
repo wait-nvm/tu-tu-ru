@@ -6,15 +6,15 @@ Give successful Soulflame horn specials a different voice. This plugin uses one 
 
 1. Record yourself saying “Tu Tu Ru!” or use a short recording you have permission to use. Export it as a **16-bit PCM WAV**. Mono at 44.1 kHz is recommended. Keep it under 1 MiB. Renaming an MP3 does not convert it.
 2. Name it exactly **tuturu.wav**. Check for a hidden second extension like `tuturu.wav.wav`.
-3. Open the RuneLite folder below and put the file directly inside it, alongside the other RuneLite files.
+3. Once available in the Plugin Hub, enable **Tu Tu Ru!** to create its folder. Place the file in that folder using the instructions below. If you previously saved it in the main RuneLite folder, move it here.
 
 | System | How to open the folder |
 | --- | --- |
-| Windows | Press Win + R, enter `%USERPROFILE%\.runelite` and press Enter. |
-| macOS | In Finder press Shift + Command + G, enter `~/.runelite` and press Return. |
-| Linux | In your file manager press Ctrl + L, enter `~/.runelite` and press Enter. |
+| Windows | Press Win + R, enter `%USERPROFILE%\.runelite\plugin-data\tu-tu-ru` and press Enter. |
+| macOS | In Finder press Shift + Command + G, enter `~/.runelite/plugin-data/tu-tu-ru` and press Return. |
+| Linux | In your file manager press Ctrl + L, enter `~/.runelite/plugin-data/tu-tu-ru` and press Enter. |
 
-4. Once available through the Plugin Hub, enable **Tu Tu Ru!** and turn up the in-game sound effects and area sounds. The plugin reads the file on each successful special. No restart is needed.
+4. Turn up the in-game sound effects and area sounds. The plugin reads the file on each successful special. No restart is needed.
 
 To restore the original sound, disable the plugin or remove the file. If the file is missing, too large or cannot be played, the game keeps its original sound.
 
