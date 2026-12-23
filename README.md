@@ -1,38 +1,33 @@
 # Tu Tu Ru!
 
-A Soulflame horn with a sense of humor. When you give or receive an Entice buff, hear Mayuri’s “Tu Tu Ru!” from *Steins;Gate*. The plugin includes **one fixed recording**. There’s nothing else to download, and players can’t choose a different sound.
+Give successful Soulflame horn specials a different voice. This plugin uses one local file named `tuturu.wav`. It ships without audio and never downloads or uploads sound files.
 
-## When does it play?
+## Add the sound
 
-| What happens | What you hear |
+1. Record yourself saying “Tu Tu Ru!” or use a short recording you have permission to use. Export it as a **16-bit PCM WAV**. Mono at 44.1 kHz is recommended. Keep it under 1 MiB. Renaming an MP3 does not convert it.
+2. Name it exactly **tuturu.wav**. Check for a hidden second extension like `tuturu.wav.wav`.
+3. Open the RuneLite folder below and put the file directly inside it, alongside the other RuneLite files.
+
+| System | How to open the folder |
 | --- | --- |
-| You buff one or more allies | One “Tu Tu Ru!” |
-| Another player buffs you | One “Tu Tu Ru!” |
-| Your horn reaches nobody | The usual game audio |
-| Another player’s horn misses you | The usual game audio |
+| Windows | Press Win + R, enter `%USERPROFILE%\.runelite` and press Enter. |
+| macOS | In Finder press Shift + Command + G, enter `~/.runelite` and press Return. |
+| Linux | In your file manager press Ctrl + L, enter `~/.runelite` and press Enter. |
 
-A failed click, an expired buff or a chat message on its own never plays the clip. A familiar spoken phrase may be easier for some players with hearing loss to pick out among other game sounds.
+4. Once available through the Plugin Hub, enable **Tu Tu Ru!** and turn up the in-game sound effects and area sounds. The plugin reads the file on each successful special. No restart is needed.
 
-## Setup
+To restore the original sound, disable the plugin or remove the file. If the file is missing, too large or cannot be played, the game keeps its original sound.
 
-Once RuneLite approves and publishes the plugin, enable **Tu Tu Ru!** in the Plugin Hub. Keep the relevant sound effects and area sounds enabled. Playback follows the matching channel’s volume setting. Only you hear the replacement.
+## When it plays
 
-The WAV is packaged inside the plugin. The plugin ignores external files, including any previously installed tuturu.wav. If playback fails, the native effect passes through.
+The clip plays once when you buff at least one ally or another player buffs you. A missed special keeps its normal audio. A nearby cast that misses you, a failed click and a buff expiring do not trigger playback.
 
-## Scope and review
+## Review notes
 
-This source awaits RuneLite review. No specific encounter is approved by this project. There is no region filter in this proposal. Reviewers should explicitly evaluate eligibility in Yama and Theatre of Blood.
+A successful English Entice game message and a matching native sound must occur in that order within 55 client cycles. Only the horn whoosh (10220), fire (10233) and buff (10236) can be replaced. These IDs are fixed. There are no boss triggers, timers displayed to the player, overlays, network requests or automatic inputs. The proposal has no regional exclusions and awaits review.
 
-Only positive English game messages can arm a replacement. A matching sound event within 55 client cycles starts playback. Only the horn whoosh (10220), fire (10233) and buff (10236) are eligible. Players cannot configure sound IDs, triggers or timers. There is no boss tracking, prayer advice, automation or network access.
-
-The plugin does not replay earlier sounds. A late or missing confirmation can leave some or all of the original audio intact. A sound with no source could overlap another horn in the same window. The game may apply additional distance or mixer processing after the event. Live timing, volume and overlapping horns still need testing.
+A late or missing confirmation may leave the original sound intact. Overlapping horns without source information may be indistinguishable. Live timing and mixing still need testing.
 
 ## Development
 
-Run `gradle test` with Gradle 8 and JDK 17. The code targets Java 11. Fourteen JUnit tests were run against RuneLite 1.13.10. They check the bundled recording, confirmation messages and sound events, including all 16-bit IDs outside the three horn sounds. Live gameplay and the Hub build have not been tested.
-
-The event meanings follow the [Soulflame Horn plugin](https://github.com/Scaleee/soulflame-horn-plugin/tree/d9c6fdc14f229f8c20a2a34060b22eed5f2b0f2b). Sound IDs use RuneLite gameval constants.
-
-## Recording credits
-
-The bundled voice clip is Mayuri’s “Tu Tu Ru!” from *Steins;Gate*, sourced from [Myinstants](https://www.myinstants.com/en/instant/tuturu/). The project owner has confirmed permission to redistribute this recording. The BSD license covers the code only. Rights to the recording remain with its respective owners.
+Run `gradle test` using Gradle 8 and JDK 17. The source targets Java 11. The event meanings follow the [Soulflame Horn plugin](https://github.com/Scaleee/soulflame-horn-plugin/tree/d9c6fdc14f229f8c20a2a34060b22eed5f2b0f2b).

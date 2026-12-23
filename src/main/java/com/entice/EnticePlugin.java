@@ -1,5 +1,6 @@
 package com.entice;
 
+import java.io.File;
 import javax.inject.Inject;
 import net.runelite.api.Actor;
 import net.runelite.api.Client;
@@ -9,6 +10,7 @@ import net.runelite.api.events.AreaSoundEffectPlayed;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.SoundEffectPlayed;
+import net.runelite.client.RuneLite;
 import net.runelite.client.audio.AudioPlayer;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
@@ -16,12 +18,11 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @PluginDescriptor(
     name = "Tu Tu Ru!",
-    description = "Replaces the Soulflame horn with Mayuri's Tu Tu Ru! from Steins;Gate for laughs. One built-in clip. No custom sounds or extra downloads.",
-    tags = {"horn", "soulflame", "entice", "sound", "tuturu", "mayuri"}
+    description = "Replaces successful Soulflame horn sounds with your local tuturu.wav. Place it in the RuneLite folder. No audio included.",
+    tags = {"horn", "soulflame", "entice", "sound", "tuturu"}
 )
 public class EnticePlugin extends Plugin
 {
-    static final String CLIP = "/com/entice/tuturu.wav";
     @Inject private Client client;
     @Inject private AudioPlayer audio;
     private final EnticeSwap swap = new EnticeSwap();
@@ -43,9 +44,14 @@ public class EnticePlugin extends Plugin
         {
             return false;
         }
+        File clip = new File(RuneLite.RUNELITE_DIR, "tuturu.wav");
         try
         {
-            audio.play(EnticePlugin.class, CLIP, (float) (20 * Math.log10(volume / 127.0)));
+            if (!clip.isFile() || clip.length() > 1024 * 1024)
+            {
+                return false;
+            }
+            audio.play(clip, (float) (20 * Math.log10(volume / 127.0)));
             return true;
         }
         catch (Exception unavailable)

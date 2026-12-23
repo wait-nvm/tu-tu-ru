@@ -5,5 +5,3 @@ build/
 *.mp3
 *.class
 .DS_Store
-
-!src/main/resources/com/entice/tuturu.wav
