@@ -18,7 +18,7 @@ import net.runelite.client.util.Filepath;
 @PluginDescriptor(
     name = "Tu Tu Ru!",
     internalName = "tu-tu-ru",
-    description = "Replaces successful Soulflame horn sounds with your local tuturu.wav. Place it in plugin-data/tu-tu-ru. No audio included.",
+    description = "Replaces successful Soulflame horn sounds with your local tuturu.wav. See 'Add the sound' on the Plugin Hub page for the MP3 and setup.",
     tags = {"horn", "soulflame", "entice", "sound", "tuturu"}
 )
 public class EnticePlugin extends Plugin
